@@ -27,10 +27,7 @@ export function Hero() {
                 {profile.role}
               </p>
               <p className="mt-5 max-w-xl text-base leading-relaxed text-slate-600 sm:text-lg dark:text-slate-300">
-                {t(
-                  'I build models that estimate aircraft engine life from sensor data. My award-winning news classifier combines text, images and audio to detect misinformation in Indonesian political news.',
-                  'Saya memprediksi sisa umur mesin pesawat dari data sensor. Saya juga mengembangkan model yang menggabungkan teks, gambar, dan audio untuk mendeteksi berita politik palsu di Indonesia.'
-                )}
+                {t(profile.heroSummary.en, profile.heroSummary.id)}
               </p>
             </div>
 

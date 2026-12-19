@@ -6,8 +6,10 @@ export const profile = {
   role: 'AI Engineer & Data Scientist',
   tagline: 'Award-winning in multimodal AI and explainable machine learning.',
   heroHeadline: 'From Data to Intelligence. From Models to Solutions.',
-  heroSummary:
-    'I’m Andri Laksono, an AI Engineer and Data Scientist focused on developing data-driven and artificial intelligence solutions. I combine machine learning, deep learning, and AI technologies to turn complex problems into measurable, practical solutions.',
+  heroSummary: {
+    en: 'I’m Andri Laksono, an AI Engineer and Data Scientist. I use machine learning and deep learning to solve complex problems, from finding patterns in data to building AI applications and measuring how well they work.',
+    id: 'Saya Andri Laksono, AI Engineer dan Data Scientist. Saya menggunakan machine learning dan deep learning untuk memecahkan masalah kompleks, mulai dari menemukan pola dalam data hingga membangun aplikasi AI dan mengukur kinerjanya.',
+  },
   availability: 'Available for AI Engineering & Data Science opportunities',
   location: 'Yogyakarta, Indonesia',
   email: 'andrilaksono2002@gmail.com',
