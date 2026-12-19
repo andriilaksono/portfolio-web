@@ -1,27 +1,31 @@
-import { Toaster } from "@/components/ui/toaster";
-import { Toaster as Sonner } from "@/components/ui/sonner";
-import { TooltipProvider } from "@/components/ui/tooltip";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import Index from "./pages/Index";
-import NotFound from "./pages/NotFound";
+import { Metadata } from './Metadata';
+import { Route, Routes } from 'react-router-dom';
+import { Footer } from './components/layout/Footer';
+import { Navbar } from './components/layout/Navbar';
+import { LanguageProvider } from './context/LanguageContext';
+import { useTheme } from './hooks/useTheme';
+import { Home } from './pages/Home';
+import { NotFound } from './pages/NotFound';
 
-const queryClient = new QueryClient();
+import { ProjectDetail } from './pages/ProjectDetail';
 
-const App = () => (
-  <QueryClientProvider client={queryClient}>
-    <TooltipProvider>
-      <Toaster />
-      <Sonner />
-      <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<Index />} />
-          {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
-          <Route path="*" element={<NotFound />} />
-        </Routes>
-      </BrowserRouter>
-    </TooltipProvider>
-  </QueryClientProvider>
-);
+export default function App({ lang, origin }: { lang: 'en' | 'id'; origin: string }) {
+  const { theme, toggleTheme } = useTheme();
 
-export default App;
+  return (
+    <LanguageProvider lang={lang}>
+      <Metadata origin={origin} />
+        <div className="flex min-h-screen flex-col bg-[#F8FAFC] text-[#111827] dark:bg-[#0F172A] dark:text-[#F8FAFC]">
+          <Navbar theme={theme} onToggleTheme={toggleTheme} />
+          <div className="flex-1">
+            <Routes>
+              <Route path="/" element={<Home />} />
+              <Route path="/projects/:slug" element={<ProjectDetail />} />
+              <Route path="*" element={<NotFound />} />
+            </Routes>
+          </div>
+          <Footer />
+        </div>
+    </LanguageProvider>
+  );
+}
