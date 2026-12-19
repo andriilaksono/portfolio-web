@@ -10,7 +10,7 @@ export function Hero() {
   const { t } = useLanguage();
 
   return (
-    <section className="border-b border-[#E2E8F0] bg-[#F8FAFC] py-8 sm:py-10 lg:pb-16 dark:border-slate-800 dark:bg-[#0F172A]">
+    <section className="overflow-x-clip border-b border-[#E2E8F0] bg-[#F8FAFC] py-8 sm:py-10 lg:pb-16 dark:border-slate-800 dark:bg-[#0F172A]">
       <Container>
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-12">
           {/* Left Column: Core Positioning & CTAs */}
