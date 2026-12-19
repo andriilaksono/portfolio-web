@@ -4,13 +4,13 @@
   "trailingSlash": true,
   "redirects": [
     {
-      "source": "/:path*",
+      "source": "/:path(.*)",
       "has": [{ "type": "host", "value": "andrilaksono.vercel.app" }],
       "destination": "https://andrilaksono.my.id/:path*",
       "permanent": true
     },
     {
-      "source": "/:path*",
+      "source": "/:path(.*)",
       "has": [{ "type": "host", "value": "andri-laksono.vercel.app" }],
       "destination": "https://andrilaksono.my.id/:path*",
       "permanent": true
