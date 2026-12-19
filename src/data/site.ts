@@ -1,1 +1,1 @@
-export const defaultSiteUrl = 'https://andrilaksono.vercel.app';
+export const defaultSiteUrl = 'https://andrilaksono.my.id';
