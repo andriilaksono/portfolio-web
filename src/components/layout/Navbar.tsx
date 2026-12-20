@@ -22,9 +22,9 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
   const isHome = location.pathname === '/';
 
   const navLinks = [
-
+    { id: 'home', label: t('Home', 'Beranda') },
     { id: 'projects', label: t('Projects', 'Proyek') },
-    { id: 'about', label: t('Profile', 'Profil') },
+    { id: 'about', label: t('Education & Skills', 'Pendidikan & Keahlian') },
     { id: 'experience', label: t('Experience', 'Pengalaman') },
     { id: 'research', label: t('Research', 'Riset') },
     { id: 'achievements', label: t('Awards', 'Prestasi') },
@@ -48,6 +48,11 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
 
   const handleNavClick = (sectionId: string) => {
     setMobileMenuOpen(false);
+    if (sectionId === 'home') {
+      if (!isHome || location.hash) navigate('/');
+      window.scrollTo({ top: 0, behavior: 'auto' });
+      return;
+    }
     if (!isHome || location.hash !== `#${sectionId}`) {
       navigate(`/#${sectionId}`);
       return;
@@ -57,9 +62,7 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
 
   const handleLogoClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
     e.preventDefault();
-    setMobileMenuOpen(false);
-    if (!isHome || location.hash) navigate('/');
-    window.scrollTo({ top: 0, behavior: 'auto' });
+    handleNavClick('home');
   };
 
   return (
@@ -88,7 +91,7 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
         </a>
 
         {/* Navigation links */}
-        <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-5">
+        <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-3 min-[1120px]:gap-5">
           {navLinks.map((item) => {
             const isActive = isHome && activeSection === item.id;
             return (
