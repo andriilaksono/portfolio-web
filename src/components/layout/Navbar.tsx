@@ -1,11 +1,11 @@
 import { useEffect, useState } from 'react';
-import { useLocation, useNavigate } from 'react-router-dom';
+import { useSectionNavigation } from '../../hooks/useSectionNavigation';
 import { Download, Menu, Moon, Sun, X } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
 import { profile } from '../../data/profile';
 import { useActiveSection } from '../../hooks/useActiveSection';
 import { Theme } from '../../hooks/useTheme';
-import { cn, downloadCvFile, scrollToSection } from '../../lib/utils';
+import { cn, downloadCvFile } from '../../lib/utils';
 import { Container } from './Container';
 
 interface NavbarProps {
@@ -16,21 +16,8 @@ interface NavbarProps {
 export function Navbar({ theme, onToggleTheme }: NavbarProps) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const location = useLocation();
-  const navigate = useNavigate();
+  const { navLinks, goToSection, isHome, pathname } = useSectionNavigation();
   const { lang, setLang, t } = useLanguage();
-  const isHome = location.pathname === '/';
-
-  const navLinks = [
-    { id: 'home', label: t('Home', 'Beranda') },
-    { id: 'projects', label: t('Projects', 'Proyek') },
-    { id: 'about', label: t('Education & Skills', 'Pendidikan & Keahlian') },
-    { id: 'experience', label: t('Experience', 'Pengalaman') },
-    { id: 'research', label: t('Research', 'Riset') },
-    { id: 'achievements', label: t('Awards', 'Prestasi') },
-    { id: 'contact', label: t('Contact', 'Kontak') },
-  ];
-
   const activeSection = useActiveSection(isHome ? navLinks.map(item => item.id) : []);
 
   useEffect(() => {
@@ -44,20 +31,11 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
 
   useEffect(() => {
     setMobileMenuOpen(false);
-  }, [location.pathname]);
+  }, [pathname]);
 
   const handleNavClick = (sectionId: string) => {
     setMobileMenuOpen(false);
-    if (sectionId === 'home') {
-      if (!isHome || location.hash) navigate('/');
-      window.scrollTo({ top: 0, behavior: 'auto' });
-      return;
-    }
-    if (!isHome || location.hash !== `#${sectionId}`) {
-      navigate(`/#${sectionId}`);
-      return;
-    }
-    scrollToSection(sectionId);
+    goToSection(sectionId);
   };
 
   const handleLogoClick = (e: React.MouseEvent<HTMLAnchorElement>) => {

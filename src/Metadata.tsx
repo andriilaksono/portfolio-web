@@ -15,7 +15,7 @@ export function Metadata({ origin }: { origin: string }) {
     'Explore Andri Laksono’s AI engineering and data science projects in Yogyakarta, Indonesia, including predictive maintenance, multimodal AI and document search.',
     'Portofolio Andri Laksono, AI Engineer dan Data Scientist di Yogyakarta. Lihat proyek prediksi umur mesin, deteksi berita palsu, dan pencarian dokumen.');
   const url = (locale: string) => origin + (locale === 'id' ? '/id' : '') + path + '/';
-  const preview = origin + (project ? `/assets/covers/${project.visualType}.jpg` : profile.photo);
+  const preview = origin + (project ? `/assets/case-studies/${project.visualType}.jpg` : profile.photo);
   const person = {
     '@type': 'Person', name: profile.name, jobTitle: ['AI Engineer', 'Data Scientist'],
     sameAs: [profile.github, profile.linkedin], image: origin + profile.photo,

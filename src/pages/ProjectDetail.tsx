@@ -102,14 +102,13 @@ export function ProjectDetail() {
           </dl>
         </header>
 
-        {lang === "en" && <>
         {/* Hero Visual + Metrics Strip */}
         <section className="mt-10 grid grid-cols-1 items-stretch gap-8 lg:grid-cols-12">
-          <div className="overflow-hidden rounded-2xl border border-[#E2E8F0] bg-[#FFFFFF] lg:col-span-7 dark:border-slate-800 dark:bg-[#1E293B]">
-            <ProjectVisual type={project.visualType} title={project.title} />
+          <div className={`overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800 ${lang === 'id' ? 'lg:col-span-8 lg:col-start-3' : 'lg:col-span-7'}`}>
+            <ProjectVisual project={project} detailed />
           </div>
 
-          <div className="flex flex-col justify-between gap-4 lg:col-span-5">
+          {lang === 'en' && <div className="flex flex-col justify-between gap-4 lg:col-span-5">
             {project.metrics.map((metric) => (
               <div
                 key={metric.label}
@@ -126,10 +125,9 @@ export function ProjectDetail() {
                 </p>
               </div>
             ))}
-          </div>
+          </div>}
         </section>
 
-        </>}
         <div className="mt-16 space-y-14">
           {lang === 'id' ? detailsId[project.id].map((text, i) => (
             <section key={i} className="grid gap-4 border-t border-slate-200 pt-8 md:grid-cols-3 dark:border-slate-800">
